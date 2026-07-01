@@ -1,0 +1,27 @@
+[package]
+name = "xsig"
+version = "0.1.0"
+edition = "2021"
+readme = "README.md"
+keywords = ["hybrid", "cryptographic", "signing", "utility", "xsig"]
+description = "xsig hybrid RSA and ML-DSA signing library and CLI for master-delegated file signatures"
+license = "MIT OR ARAF"
+repository = "https://github.com/xtazy-lang/xsig"
+homepage = "https://xtazy.dev/"
+
+[features]
+default = ["cli"]
+cli = ["dep:clap", "dep:rpassword", "dep:arboard"]
+
+[dependencies]
+clap = { version = "4.4", features = ["derive"], optional = true }
+rpassword = { version = "7.3", optional = true }
+argon2 = "0.5"
+aes-gcm = "0.10"
+base64 = "0.22"
+rsa = { version = "0.9", features = ["sha2", "std"] }
+fips204 = "0.4"
+sha2 = "0.10"
+rand = "0.8"
+home = "0.5"
+arboard = { version = "3.4", optional = true }
